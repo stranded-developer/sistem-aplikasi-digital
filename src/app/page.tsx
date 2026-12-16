@@ -158,9 +158,9 @@ export default function Home() {
           <div className="work-head">
             <p className="eyebrow">Karya terpilih · 2025—2026</p>
             <h2 className="section-title" data-split>
-              <Line>Hasil nyata,</Line>
+              <Line>Live di produksi,</Line>
               <Line>
-                <span className="hl">bukan</span> mockup.
+                lihat <span className="hl">sendiri.</span>
               </Line>
             </h2>
             <p className="work-sub" data-fade>
@@ -220,14 +220,15 @@ export default function Home() {
           <div className="pay-head">
             <p className="eyebrow eyebrow-dark">Integrasi & teknologi</p>
             <h2 className="section-title" data-split>
-              <Line>Uang masuk,</Line>
+              <Line>Dari checkout</Line>
               <Line>
-                stack <span className="hl">modern.</span>
+                sampai <span className="hl">cloud.</span>
               </Line>
             </h2>
             <p className="pay-sub" data-fade>
-              Fokus kami di ekosistem pembayaran Indonesia — QRIS, virtual account, e-wallet — dengan Stripe untuk
-              klien global. Di belakangnya: stack 2026 yang dipilih dengan alasan, multi-tenant sejak hari pertama.
+              Fokus kami di ekosistem pembayaran Indonesia — QRIS, virtual account, dan e-wallet melalui Midtrans
+              dan Xendit — dengan Stripe untuk klien global. Di belakangnya: stack 2026 yang dipilih dengan alasan,
+              multi-tenant sejak hari pertama.
             </p>
           </div>
 

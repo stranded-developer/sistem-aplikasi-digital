@@ -158,9 +158,9 @@ export default function Home() {
           <div className="work-head">
             <p className="eyebrow">Karya terpilih · 2025—2026</p>
             <h2 className="section-title" data-split>
-              <Line>Live di produksi,</Line>
+              <Line>Bukti,</Line>
               <Line>
-                lihat <span className="hl">sendiri.</span>
+                <span className="hl">bukan</span> presentasi.
               </Line>
             </h2>
             <p className="work-sub" data-fade>
@@ -220,14 +220,14 @@ export default function Home() {
           <div className="pay-head">
             <p className="eyebrow eyebrow-dark">Integrasi & teknologi</p>
             <h2 className="section-title" data-split>
-              <Line>Dari checkout</Line>
+              <Line>Transaksi lancar,</Line>
               <Line>
-                sampai <span className="hl">cloud.</span>
+                fondasi <span className="hl">kokoh.</span>
               </Line>
             </h2>
             <p className="pay-sub" data-fade>
               Fokus kami di ekosistem pembayaran Indonesia — QRIS, virtual account, dan e-wallet melalui Midtrans
-              dan Xendit — dengan Stripe untuk klien global. Di belakangnya: stack 2026 yang dipilih dengan alasan,
+              dan Xendit — dengan Stripe untuk klien global. Di belakangnya: stack yang dipilih dengan alasan,
               multi-tenant sejak hari pertama.
             </p>
           </div>

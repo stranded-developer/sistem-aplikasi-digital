@@ -59,7 +59,9 @@ export function Work() {
             key={proj.slug}
             className={`stage-item ${i === active ? "on" : i < active ? "past" : "next"}`}
           >
-            <ProjectMedia project={proj} playing={desktop && i === active} />
+            <div className="stage-inner">
+              <ProjectMedia project={proj} playing={desktop && i === active} />
+            </div>
           </div>
         ))}
       </div>

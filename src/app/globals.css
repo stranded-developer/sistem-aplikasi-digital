@@ -101,8 +101,8 @@ button {
 .line {
   display: block;
   overflow: hidden;
-  padding: 0.04em 0 0.16em;
-  margin: -0.04em 0 -0.16em;
+  padding: 0.14em 0 0.18em;
+  margin: -0.14em 0 -0.18em;
 }
 .line-in {
   display: block;
@@ -760,31 +760,52 @@ html.has-cursor * {
   transform-origin: left;
   transition: transform 0.8s var(--ease);
 }
+/* Slide wipe built from two opposing transforms (outer window slides, inner content
+   counter-slides) so it runs on the compositor; idle slides are visibility:hidden so
+   they are never rasterized. */
 .stage-item {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform: translate3d(0, 100%, 0);
+  visibility: hidden;
+  transition:
+    transform 0.95s var(--ease),
+    visibility 0s linear 0.95s;
+}
+.stage-inner {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
   padding: 8rem var(--pad) 3rem;
-  clip-path: inset(100% 0 0 0);
-  transition: clip-path 0.95s var(--ease);
+  transform: translate3d(0, -100%, 0);
+  transition: transform 0.95s var(--ease);
 }
-.stage-item > * {
+.stage-inner > * {
   transition: transform 1.1s var(--ease);
-  transform: translate3d(0, 12%, 0) scale(0.94);
+  transform: translate3d(0, 8%, 0) scale(0.94);
 }
 .stage-item.on {
-  clip-path: inset(0 0 0 0);
+  transform: none;
+  visibility: visible;
   z-index: 2;
+  transition:
+    transform 0.95s var(--ease),
+    visibility 0s;
 }
-.stage-item.on > * {
+.stage-item.on .stage-inner,
+.stage-item.on .stage-inner > * {
   transform: none;
 }
 .stage-item.past {
-  clip-path: inset(0 0 100% 0);
+  transform: translate3d(0, -100%, 0);
 }
-.stage-item.past > * {
-  transform: translate3d(0, -12%, 0) scale(0.94);
+.stage-item.past .stage-inner {
+  transform: translate3d(0, 100%, 0);
+}
+.stage-item.past .stage-inner > * {
+  transform: translate3d(0, -8%, 0) scale(0.94);
 }
 
 .chapters {
@@ -1879,7 +1900,8 @@ html.has-cursor * {
     animation: none !important;
   }
   .stage-item,
-  .stage-item > *,
+  .stage-inner,
+  .stage-inner > *,
   .ticker-track {
     transition: none !important;
   }

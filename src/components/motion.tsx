@@ -20,7 +20,30 @@ export function Motion() {
       raf = (t: number) => lenis?.raf(t * 1000);
       gsap.ticker.add(raf);
       gsap.ticker.lagSmoothing(0);
-      (window as unknown as { __lenis?: Lenis }).__lenis = lenis;    }
+      (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+    }
+
+    // Smooth scrolling only helps when the browser can paint ~60fps. When it can't
+    // (battery saver caps Chrome at 30fps, slow laptops), eased scrolling feels laggy,
+    // so fall back to native scrolling, which runs on the compositor thread.
+    let probe = 0;
+    if (lenis) {
+      let frames = 0;
+      const t0 = performance.now();
+      const count = (t: number) => {
+        frames++;
+        if (t - t0 < 1500) probe = requestAnimationFrame(count);
+        else if ((frames * 1000) / (t - t0) < 48 && lenis) {
+          if (raf) gsap.ticker.remove(raf);
+          lenis.destroy();
+          lenis = null;
+          (window as unknown as { __lenis?: Lenis }).__lenis = undefined;
+          ScrollTrigger.refresh();
+        }
+      };
+      // Start measuring after the intro so load work doesn't skew the result.
+      setTimeout(() => (probe = requestAnimationFrame(count)), 2500);
+    }
 
     const onClick = (e: MouseEvent) => {
       const a = (e.target as HTMLElement).closest("a[href^='#']") as HTMLAnchorElement | null;
@@ -179,6 +202,7 @@ export function Motion() {
       document.removeEventListener("click", onClick);
       window.removeEventListener("scroll", onScroll);
       if (raf) gsap.ticker.remove(raf);
+      cancelAnimationFrame(probe);
       lenis?.destroy();
     };
   }, []);

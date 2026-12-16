@@ -13,6 +13,8 @@ import {
   PAYMENTS,
   PROJECTS,
   SERVICES,
+  SHOW_TEAM,
+  SITE_URL,
   STACK_ROWS,
 } from "@/content/site";
 
@@ -24,9 +26,29 @@ function Line({ children }: { children: React.ReactNode }) {
   );
 }
 
+const ORG_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "PT Sistem Aplikasi Digital",
+  alternateName: ["Sistem Aplikasi Digital", "SAD"],
+  url: SITE_URL,
+  logo: `${SITE_URL}/icon.png`,
+  description:
+    "Software house end-to-end di Jakarta: ERP, LMS, aplikasi POS, platform booking, chatbot AI, HRIS, SaaS multi-tenant, dan integrasi payment gateway untuk bisnis di Indonesia dan Australia.",
+  email: CONTACT.email,
+  telephone: "+62-858-3333-9997",
+  address: { "@type": "PostalAddress", addressLocality: "Jakarta", addressCountry: "ID" },
+  areaServed: ["ID", "AU"],
+  knowsAbout: ["ERP", "POS", "SaaS multi-tenant", "Payment gateway", "Midtrans", "Xendit", "Stripe", "AI chatbot", "Kubernetes"],
+};
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSON_LD).replace(/</g, "\\u003c") }}
+      />
       <Preloader />
       <Cursor />
       <Motion />
@@ -44,7 +66,7 @@ export default function Home() {
           <a href="#karya">Karya</a>
           <a href="#layanan">Layanan</a>
           <a href="#integrasi">Integrasi & Stack</a>
-          <a href="#tim">Tim</a>
+          {SHOW_TEAM && <a href="#tim">Tim</a>}
         </nav>
         <div className="nav-meta">
           <span className="nav-loc">
@@ -257,7 +279,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* TEAM */}
+        {/* TEAM: hidden until photos/names are ready (SHOW_TEAM in content/site.ts) */}
+        {SHOW_TEAM && (
         <section id="tim" className="team">
           <div className="team-head">
             <p className="eyebrow">Kepemimpinan</p>
@@ -305,6 +328,7 @@ export default function Home() {
             </div>
           </div>
         </section>
+        )}
 
         {/* CONTACT */}
         <section id="kontak" className="contact">

@@ -1,3 +1,8 @@
+/** Leadership (Direktur & Komisaris) section. Hidden for now: set to true to show it again. */
+export const SHOW_TEAM = false;
+
+export const SITE_URL = "https://sistem.techstacks.my.id";
+
 export const CONTACT = {
   phone: "+62 858-3333-9997",
   phoneHref: "tel:+6285833339997",

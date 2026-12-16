@@ -26,6 +26,7 @@ export function Cursor() {
     const move = (e: PointerEvent) => {
       x = e.clientX;
       y = e.clientY;
+      if (el.classList.contains("is-out")) el.classList.remove("is-out");
       if (!raf) raf = requestAnimationFrame(paint);
     };
     // Hover state only changes when the pointer crosses an element boundary.
@@ -50,7 +51,7 @@ export function Cursor() {
   }, []);
 
   return (
-    <div className="cursor" ref={dot} aria-hidden>
+    <div className="cursor is-out" ref={dot} aria-hidden>
       <i />
     </div>
   );

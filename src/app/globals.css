@@ -124,34 +124,77 @@ button {
   z-index: 100;
   background: var(--ink);
   color: var(--paper);
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  padding: var(--pad);
+  display: grid;
+  place-items: center;
+  --p: 0;
 }
-.pre-word {
+.pre-center {
   display: flex;
   flex-direction: column;
-  font-family: var(--display);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  font-size: clamp(2.2rem, 6vw, 5.4rem);
-  line-height: 0.9;
-  overflow: hidden;
+  align-items: center;
+  gap: 1.1rem;
 }
-.pre-word span {
-  display: block;
+.pre-mark {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 44px;
 }
-.pre-word span:nth-child(2) {
-  color: var(--signal);
+.pre-mark i {
+  width: 12px;
+  background: var(--paper);
+  transform-origin: bottom;
+}
+.pre-mark i:nth-child(1) {
+  height: 44px;
+}
+.pre-mark i:nth-child(2) {
+  height: 27px;
+  background: var(--signal);
+}
+.pre-mark i:nth-child(3) {
+  height: 35px;
+}
+.pre-name {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(237, 234, 227, 0.8);
+  text-align: center;
+}
+.pre-foot {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: calc(var(--pad) + 1rem);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(237, 234, 227, 0.5);
 }
 .pre-num {
-  font-family: var(--display);
-  font-weight: 300;
-  font-size: clamp(5rem, 18vw, 16rem);
-  line-height: 0.8;
-  letter-spacing: -0.04em;
+  color: var(--paper);
   font-variant-numeric: tabular-nums;
+}
+.pre-bar {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: var(--pad);
+  height: 1px;
+  background: rgba(237, 234, 227, 0.14);
+}
+.pre-bar i {
+  position: absolute;
+  inset: 0;
+  background: var(--signal);
+  transform-origin: left;
+  transform: scaleX(var(--p));
 }
 
 /* CURSOR */
